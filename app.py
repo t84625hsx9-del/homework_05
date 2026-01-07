@@ -2,6 +2,8 @@ from fastapi import FastAPI, Request, APIRouter, HTTPException
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 from typing import List, Optional
+from api.items import router as items_router
+
 
 app = FastAPI()
 
@@ -56,9 +58,10 @@ async def create_book(book: Book):
     db_books.append(book.dict())
     return book
 
-# Создаем главный API роутер и подключаем к нему книги
+# Создаем главный API роутер и подключаем к нему книги и товары
 api_router = APIRouter(prefix="/api")
 api_router.include_router(books_router)
+api_router.include_router(items_router)  # Подключаем items_router
 
 # Подключаем API роутер к основному приложению
 app.include_router(api_router)
